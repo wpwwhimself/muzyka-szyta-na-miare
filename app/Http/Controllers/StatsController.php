@@ -893,8 +893,10 @@ class StatsController extends Controller
     {
         $safes = self::getFileSizeData()["sizes"];
         $summary_size = 0;
+        $summary_size_for_delete = 0;
         foreach ($safes as $safe) {
             $summary_size += $safe["size"];
+            $summary_size_for_delete += ($safe["size"] * $safe["is_too_old"]);
             $sizes[] = [
                 "label" => implode("<br>", [
                     implode("", [
@@ -914,12 +916,14 @@ class StatsController extends Controller
             ];
         }
         usort($sizes, fn ($a, $b) => $b["value"] <=> $a["value"]);
-        $summary_size = number_format($summary_size / pow(2, 20), 0, ",", " ") . " MB";
+        foreach (["summary_size", "summary_size_for_delete"] as $summary_var) {
+            $$summary_var = number_format($$summary_var / pow(2, 20), 0, ",", " ") . " MB";
+        }
 
         return view("pages.".user_role().".file-size-report", array_merge(
             ["title" => "Raport zajętości serwera"],
             compact(
-                "sizes", "summary_size"
+                "sizes", "summary_size", "summary_size_for_delete",
             ),
         ));
     }

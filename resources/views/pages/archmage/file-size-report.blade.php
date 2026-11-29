@@ -14,6 +14,11 @@
             label="Wszystkie sejfy"
             :value="$summary_size"
         />
+        <x-shipyard::stats.tile
+            label="Do usunięcia"
+            :value="$summary_size_for_delete"
+            class="accent danger"
+        />
     </x-slot:actions>
 
     <x-shipyard::stats.chart.bar :data="$sizes" />

@@ -41,7 +41,7 @@
                 @if ($version->base_file_id)
                 <span>
                     Plik oparty na wersji <strong>{{ $version->base_file->version_name }}</strong>
-                    @if ($version->description != $version->variant_description)
+                    @if ($version->description && $version->description != $version->variant_description)
                     z uwzględnieniem poniższych zmian:
                     @endif
                 </span>

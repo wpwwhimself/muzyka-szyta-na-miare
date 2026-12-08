@@ -337,7 +337,7 @@ class Song extends Model
     }
     public function files()
     {
-        return $this->hasMany(File::class)->orderByDesc("updated_at");
+        return $this->hasMany(File::class);
     }
     public function type()
     {

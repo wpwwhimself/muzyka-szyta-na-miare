@@ -5,6 +5,7 @@ namespace App\Scaffolds;
 use App\Models\DjSet;
 use App\Models\Genre;
 use App\Models\Request;
+use App\Models\SongTag;
 use Wpwwhimself\Shipyard\Scaffolds\Modal as ShipyardModal;
 
 class Modal extends ShipyardModal
@@ -678,6 +679,27 @@ class Modal extends ShipyardModal
                             "selectData" => [
                                 "optionsFromScope" => [
                                     Genre::class,
+                                    "forConnection",
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            "set-composition-tags" => [
+                "heading" => "Otaguj kompozycję",
+                "target_route" => "set-composition-tags",
+                "fields" => [
+                    [
+                        "name" => "tags",
+                        "type" => "select-multiple",
+                        "label" => "Tagi",
+                        "icon" => model_icon("song-tags"),
+                        "required" => true,
+                        "extra" => [
+                            "selectData" => [
+                                "optionsFromScope" => [
+                                    SongTag::class,
                                     "forConnection",
                                 ],
                             ],

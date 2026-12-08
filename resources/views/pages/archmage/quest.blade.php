@@ -65,7 +65,16 @@
                     :icon="model_icon('quests')"
                     :action="route('admin.model.edit', ['model' => 'quests', 'id' => $quest->id])"
                 />
-            </x-slot:buttons>
+                @if ($quest->status_id == 15 && !$quest->song->composition->tags->count())
+                <x-shipyard::ui.button
+                    label="Otaguj kompozycję"
+                    :icon="model_icon('compositions')"
+                    action="none"
+                    class="tertiary"
+                    onclick="openModal(`set-composition-tags`, { composition_id: {{ $quest->song->composition_id }}, });"
+                />
+                @endif
+            </x-slot:actions>
 
             <div class="grid but-halfsize-down" style="--col-count: 2;">
                 <x-shipyard::ui.connection-input :model="$song" connection-name="genre" dummy />

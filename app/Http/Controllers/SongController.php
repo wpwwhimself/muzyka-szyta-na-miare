@@ -232,4 +232,11 @@ class SongController extends Controller
         $tags = SongTag::orderBy("name")->get();
         return response()->json($tags ?? []);
     }
+
+    public function setCompositionTags(Request $rq)
+    {
+        $composition = Composition::findOrFail($rq->input("composition_id"));
+        $composition->tags()->sync($rq->input("tags"));
+        return back()->with("toast", ["success", "Tagi nadane"]);
+    }
 }

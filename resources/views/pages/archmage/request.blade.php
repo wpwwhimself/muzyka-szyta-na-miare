@@ -195,7 +195,7 @@
             <x-slot:buttons>
                 @if ($request->song_id)
                 <x-shipyard::ui.button
-                    :action="route('admin.model.list', ['model' => 'songs', 'fltr[id]' => $request->song_id])"
+                    :action="route('admin.model.edit', ['model' => 'songs', 'id' => $request->song_id])"
                     :icon="model_icon('songs')"
                     pop="Szczegóły"
                     target="_blank"

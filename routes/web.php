@@ -91,9 +91,7 @@ Route::middleware("auth")->group(function(){
         });
 
         Route::prefix("tags")->group(function(){
-            Route::get("/list", "listTags")->name("song-tags");
-            Route::get("/edit/{id?}", "editTag")->name("song-tag-edit");
-            Route::post("/process", "processTag")->name("song-tag-process");
+            Route::post("set", "setCompositionTags")->name("set-composition-tags");
         });
 
         Route::get("/list", "list")->name("songs");

@@ -139,37 +139,6 @@ class SongController extends Controller
         }
         return redirect()->route("song-genres")->with("toast", ["success", "Gatunek poprawiony"]);
     }
-
-    #endregion
-
-    #region tags
-    public function listTags(): View
-    {
-        $tags = SongTag::orderBy("name")->get();
-        return view("pages.".user_role().".songs.tags.list", array_merge(
-            ["title" => "Tagi utworów"],
-            compact("tags"),
-        ));
-    }
-
-    public function editTag(string $id = null): View
-    {
-        $tag = SongTag::find($id);
-        return view("pages.".user_role().".songs.tags.edit", array_merge(
-            ["title" => $tag ? $tag->name." | Edycja tagu" : "Tworzenie taga"],
-            compact("tag"),
-        ));
-    }
-
-    public function processTag(Request $rq): RedirectResponse
-    {
-        if ($rq->action == "save") {
-            SongTag::updateOrCreate(["id" => $rq->id], $rq->except("_token"));
-        } else if ($rq->action == "delete") {
-            SongTag::find($rq->id)->delete();
-        }
-        return redirect()->route("song-tags")->with("toast", ["success", "Tag poprawiony"]);
-    }
     #endregion
 
     /////////////////////////////////////////

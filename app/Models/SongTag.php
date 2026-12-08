@@ -70,7 +70,7 @@ class SongTag extends Model
                     "target" => "_blank",
                 ]),
                 "slot" => null,
-            ])
+            ])->render()
             . view("shipyard::components.app.model.connections-preview", [
                 "connections" => self::getConnections(),
                 "model" => $this,

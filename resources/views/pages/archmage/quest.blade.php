@@ -46,16 +46,15 @@
     @endif
 
     <div class="flex down">
-        <x-extendo-block key="quest"
-            :header-icon="model_icon('songs')"
+        <x-shipyard::app.section id="quest"
+            :icon="$quest->song->type->icon"
             title="Utwór"
             :subtitle="$quest->song->full_title"
             :extended="true"
         >
             @php $song = $quest->song; @endphp
 
-            <x-slot:buttons>
-                <x-quest-type :type="$song->type" />
+            <x-slot:actions>
                 <x-shipyard::ui.button
                     pop="Edytuj utwór"
                     :icon="model_icon('songs')"
@@ -86,7 +85,7 @@
 
                 <x-shipyard::ui.field-input :model="$quest" field-name="wishes" dummy />
             </div>
-        </x-extendo-block>
+        </x-shipyard::app.section>
 
         <x-extendo-block key="client"
             :header-icon="model_icon('users')"

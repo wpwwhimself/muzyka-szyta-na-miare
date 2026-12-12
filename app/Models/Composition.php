@@ -281,6 +281,15 @@ class Composition extends Model
         );
     }
 
+    public function tagsPreview(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->tags
+                ->map(fn ($t) => $t->icon)
+                ->join("") ?: null,
+        );
+    }
+
     public function djPreview(): Attribute
     {
         return Attribute::make(

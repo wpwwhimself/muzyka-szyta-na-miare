@@ -320,7 +320,9 @@ body {
 }
 
 #quest-history {
-    text-align: center;
+    & .contents {
+        text-align: center;
+    }
 
     & [role="circles"] {
         max-width: none;

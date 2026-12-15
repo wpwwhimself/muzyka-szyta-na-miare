@@ -131,10 +131,9 @@
         <x-extendo-block key="quote"
             :header-icon="model_icon('prices')"
             title="Wycena"
-            :subtitle="implode(' // ', array_filter([
+            :subtitle="implode(' | ', array_filter([
                 _c_(as_pln($quest->price)),
-                'do '.$quest->deadline?->format('d.m.Y'),
-                $quest->paid ? '🟢' : ($quest->payments_sum > 0 ? '🟡' : null)
+                ($quest->deadline) ? 'do '.$quest->deadline?->format('d.m.Y') : '—',
             ], fn($val) => !is_null($val)))"
             :warning="$warnings['quote']"
             :extended="!$quest->paid"
@@ -278,8 +277,6 @@
 
             <x-files.list :song-id="$quest->song_id" :editable="true" :highlight-for-client-id="$quest->client_id" :can-download-files="true" />
         </x-extendo-block>
-
-        <x-song-work-time-log :quest="$quest" :extended="true" />
 
         @unless (in_array($quest->status_id, STATUSES_WITH_ELEVATED_HISTORY()))
         <x-quest-history :quest="$quest" :extended="true" />

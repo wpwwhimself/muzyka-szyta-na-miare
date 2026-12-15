@@ -1,6 +1,7 @@
-<x-extendo-block key="history"
-    :header-icon="model_icon('status_changes')"
+<x-shipyard::app.section
+    :icon="model_icon('status_changes')"
     title="Historia"
+    :subtitle="'Ostatnia zmiana '.$quest->updated_at->diffForHumans()"
     :extended="$extended"
     id="quest-history"
     {{ $attributes }}
@@ -11,11 +12,9 @@
         : $history->whereIn("changed_by", [0, 1])->last();
     @endphp
 
-    <x-extendo-section :title="is_archmage() ? 'Ostatni komentarz klienta' : 'Ostatni mój komentarz'">
-        @if($lastComment?->comment)
-        {!! $lastComment !!}
-        @endif
-    </x-extendo-section>
+    @if($lastComment?->comment)
+    <div>{!! $lastComment !!}</div>
+    @endif
 
     <div role="circles">
         @forelse ($history as $item)
@@ -60,4 +59,4 @@
         <p class="grayed-out">historia tego zlecenia jest pusta</p>
         @endforelse
     </div>
-</x-extendo-block>
+</x-shipyard::app.section>

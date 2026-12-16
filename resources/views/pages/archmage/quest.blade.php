@@ -65,7 +65,6 @@
                     :icon="model_icon('quests')"
                     :action="route('admin.model.edit', ['model' => 'quests', 'id' => $quest->id])"
                 />
-                @if ($quest->status_id == 15)
                 <x-shipyard::ui.button
                     :label="$quest->song->composition->tags_preview ?? 'Otaguj kompozycję'"
                     pop="Otaguj kompozycję"
@@ -77,7 +76,6 @@
                         'tags[]': {{ $quest->song->composition->tags->pluck('id')->toJson() }},
                     });"
                 />
-                @endif
             </x-slot:actions>
 
             <div class="grid but-halfsize-down" style="--col-count: 2;">
